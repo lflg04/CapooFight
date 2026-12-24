@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 245" fill-rule="evenodd" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop offset=".38" stop-color="#fff"/>
+      <stop offset="1" stop-color="#a4edff"/>
+    </linearGradient>
+    <linearGradient id="yellow" x2="0" y2="1">
+      <stop stop-color="#fff589"/>
+      <stop offset=".39" stop-color="#ffe449"/>
+      <stop offset="1" stop-color="#ffb11c"/>
+    </linearGradient>
+    <path id="o" d="M0 60C0 25 24 1 55 1C89 1 106 24 106 55C106 90 82 116 50 116C16 116 0 92 0 60ZM40 60C40 73 44 80 52 80C61 80 66 69 66 55C66 43 63 37 55 37C46 37 40 46 40 60Z"/>
+    <g id="capoo">
+      <path transform="translate(30 69) rotate(-10 60 70)" d="M125 21Q138 35 117 55Q106 65 96 55C76 34 48 50 47 80C46 107 64 116 87 102Q100 94 110 111Q124 134 103 144C52 172 0 143 0 86C0 14 79 -22 125 21Z"/>
+      <path transform="translate(155 75) rotate(-7 56 55)" d="M73 7C81 -3 110 -1 110 11L104 99Q103 116 84 114C73 114 68 112 66 103C40 129 0 112 0 68C0 22 39 -13 73 7ZM42 61C41 74 45 79 52 79C62 79 68 67 68 53C68 41 66 35 58 35C49 35 43 46 42 61Z"/>
+      <path transform="translate(270 55) rotate(-3 50 65)" d="M42 15C72 -9 111 6 110 54C109 95 79 120 43 108L42 135Q42 148 21 148Q1 148 1 134L0 22Q0 5 23 5Q40 4 42 15ZM43 59C43 70 46 77 53 77C63 77 69 65 69 52C69 42 65 37 58 37C49 37 43 47 43 59Z"/>
+      <use href="#o" transform="translate(382 44) rotate(-3 53 58)"/>
+      <use href="#o" transform="translate(491 44) rotate(5 53 58)"/>
+    </g>
+    <g id="fight">
+      <path transform="translate(617 29) rotate(5 50 70) scale(.93 1)" d="M0 23Q0 5 19 4L97 1Q111 1 110 20Q110 41 97 41L48 44L48 62L84 60Q97 59 96 78Q96 95 84 96L48 98L47 132Q47 146 23 146Q0 146 0 131Z"/>
+      <path transform="translate(723 26) rotate(7 20 75)" d="M-1 21C-1 -5 47 -8 47 20C47 47 -1 49 -1 21ZM1 62Q1 49 24 49Q45 49 45 62L45 139Q45 153 22 153Q1 153 1 139Z"/>
+      <path transform="translate(777 72) rotate(6 50 50) scale(.97 1)" d="M65 8C72 -2 106 0 106 13L106 87C106 138 81 154 43 152Q19 151 8 142Q0 134 8 119Q13 108 23 112C44 121 65 119 65 95C36 112 0 97 0 58C0 16 35 -10 65 8ZM41 53C41 65 46 69 52 69C60 69 66 60 66 47C66 38 62 33 56 33C46 33 41 42 41 53Z"/>
+      <path transform="translate(889 43) rotate(9 50 75) scale(.91 1)" d="M1 15Q1 1 22 0Q44 -2 44 13L43 58C76 34 102 50 102 88L102 141Q102 155 82 155Q60 155 60 141L60 99C60 80 43 86 43 104L43 140Q43 153 22 153Q1 153 1 140Z"/>
+      <path transform="translate(994 73) rotate(11 30 67) scale(.92 1)" d="M14 16Q14 3 34 3Q55 3 55 17L55 37L65 37Q76 37 76 54Q76 70 65 71L55 71L55 95Q55 106 67 105Q77 104 76 121Q76 138 57 140C23 144 14 128 14 103L14 71L9 71Q-3 71 -3 54Q-3 38 10 38L14 38Z"/>
+    </g>
+    <g id="all"><use href="#capoo"/><use href="#fight"/></g>
+  </defs>
+  <g transform="translate(6 -2) scale(.946 1)">
+    <g fill="#192f4b" stroke="#fff">
+      <use href="#all" stroke-width="36" y="11"/>
+      <use href="#all" stroke-width="36"/>
+    </g>
+    <path d="M172 128L584 90" fill="none" stroke="#192f4b" stroke-width="46"/>
+    <g fill="#192f4b" stroke="#192f4b" stroke-width="23">
+      <use href="#all" y="11"/>
+      <use href="#all"/>
+    </g>
+    <use href="#capoo" fill="#35bbed" y="7"/>
+    <use href="#fight" fill="#f07618" y="7"/>
+    <use href="#capoo" fill="url(#blue)"/>
+    <use href="#fight" fill="url(#yellow)"/>
+    <path d="M635 58V49L664 48M739 40Q745 35 752 37M904 64L904 59L914 59M1020 90H1027M809 89L817 87" fill="none" stroke="#fff" stroke-width="6" opacity=".82"/>
+  </g>
+</svg>

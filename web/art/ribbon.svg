@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 490 105" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="#ff7162"/>
+      <stop offset="1" stop-color="#fa4650"/>
+    </linearGradient>
+    <path id="tail" d="M80 35L7 48L35 68L19 99L104 83L94 46Z"/>
+    <path id="star" d="M0 -13L4 -5L13 -4L6 2L8 11L0 7L-8 11L-6 2L-13 -4L-4 -5Z"/>
+  </defs>
+  <g fill="#e03244" stroke="#192f4b" stroke-width="6">
+    <use href="#tail"/>
+    <use href="#tail" transform="translate(490 0) scale(-1 1)"/>
+    <path fill="#982336" d="M71 77L105 85L101 65H389L385 85L419 77"/>
+    <path fill="url(#red)" d="M61 23Q245 -9 429 23L419 79Q245 53 71 79Z"/>
+  </g>
+  <path fill="none" stroke="#ffb099" stroke-width="3" d="M68 28Q245 -2 422 28"/>
+  <g fill="#ffe45c" stroke="#fff39b" stroke-width="2">
+    <use href="#star" transform="translate(109 47) rotate(-9)"/>
+    <use href="#star" transform="translate(381 47) rotate(9)"/>
+  </g>
+</svg>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#13b9f9">
+  <title>Capoo Fight · 咖波大作战</title>
+  <link rel="icon" href="ImagesForCapoo/ModeFighter-right1.png">
+  <link rel="stylesheet" href="web/style.css">
+  <script defer src="web/engine.js"></script>
+  <script defer src="web/audio.js"></script>
+  <script defer src="web/renderer.js"></script>
+  <script defer src="web/game.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="coin" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="18" fill="#ffae16" stroke="#27344b" stroke-width="2.6"/>
+      <circle cx="20" cy="18" r="15.6" fill="#ffe249"/>
+      <circle cx="20" cy="19" r="12" fill="#ffba14" stroke="#ef9408" stroke-width="1.6"/>
+      <path d="M20 10L23 16L29 17L24 22L25 28L20 25L14 28L15 22L11 17L17 16Z" fill="#ffed66"/>
+      <path d="M9 12Q12 7 18 6" stroke="#fff9ca" fill="none" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 32 32">
+      <path d="M5 5Q5 0 10 2L29 13Q33 16 29 19L10 30Q5 32 5 27Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="disk" viewBox="0 0 36 36">
+      <g stroke="currentColor" stroke-width="2.8" stroke-linejoin="round">
+        <path d="M6 3H24L33 12V30Q33 33 30 33H6Q3 33 3 30V6Q3 3 6 3Z" fill="#54c4fc"/>
+        <path d="M9 3H23V13H9ZM9 33V21Q9 19 11 19H25Q27 19 27 21V33" fill="#fff"/>
+        <path d="M18 3V11M14 25H22" stroke-linecap="round"/>
+      </g>
+    </symbol>
+    <symbol id="store" viewBox="0 0 36 36">
+      <g stroke="currentColor" stroke-width="2.7" stroke-linejoin="round">
+        <rect x="5" y="13" width="26" height="19" rx="2" fill="#ffd163"/>
+        <path d="M18 32V22H25V32M9 22H14V26H9Z" fill="#b3eaff"/>
+        <path d="M7 4H29L34 14C34 20 26 20 26 14C26 20 18 20 18 14C18 20 10 20 10 14C10 20 2 20 2 14Z" fill="#ff695c"/>
+        <path d="M13 5L11 14C11 18 17 18 17 14V5ZM24 5L27 14C27 18 33 18 33 14L28.5 5Z" fill="#fff6d9" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="sound" viewBox="0 0 32 32">
+      <path d="M3 10H8L15 4Q17 3 17 6V26Q17 29 15 28L8 22H3Q1 22 1 20V12Q1 10 3 10Z" fill="currentColor"/>
+      <path d="M21.5 11Q26 16 21.5 21M26 6.5Q34 16 26 25.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="muted" viewBox="0 0 32 32">
+      <path d="M3 10H8L15 4Q17 3 17 6V26Q17 29 15 28L8 22H3Q1 22 1 20V12Q1 10 3 10Z" fill="currentColor"/>
+      <path d="M22 12L30 20M22 20L30 12" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="help" viewBox="0 0 32 32">
+      <path d="M8.7 10C9 1 25 1 24 10C24 15 16 15 16 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="5.3"/>
+      <circle cx="16" cy="27" r="3" fill="currentColor"/>
+    </symbol>
+    <symbol id="full" viewBox="0 0 32 32">
+      <path d="M12 5H5V12M20 5H27V12M12 27H5V20M20 27H27V20" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="small" viewBox="0 0 32 32">
+      <path d="M5 12H12V5M20 5V12H27M5 20H12V27M27 20H20V27" fill="none" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="close" viewBox="0 0 32 32">
+      <path d="M7 7L25 25M7 25L25 7" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="pause" viewBox="0 0 32 32">
+      <path d="M10 6V26M22 6V26" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="heart" viewBox="0 0 36 36">
+      <path d="M18 32C14 30 2 21 2 13Q2 4 10 4Q15 4 18 9Q21 4 26 4Q34 4 34 13Q34 21 18 32Z" fill="#ff626a" stroke="currentColor" stroke-width="2.6"/>
+      <path d="M7 13Q7 9 11 9" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="atk" viewBox="0 0 36 36">
+      <g stroke="currentColor" stroke-width="2.6" stroke-linejoin="round">
+        <path d="M9 20L26 3L33 3L32 11L16 27Z" fill="#b2eaff"/>
+        <path d="M27 9L14 22" stroke="#fff"/>
+        <path d="M3 30L11 22L15 26L7 34Z" fill="#cb8651"/>
+        <path d="M4 19L8 15L21 28L17 32Z" fill="#ffd749"/>
+      </g>
+    </symbol>
+    <symbol id="def" viewBox="0 0 36 36">
+      <path d="M18 2L32 7Q32 28 18 34Q4 28 4 7Z" fill="#57a2ff" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6"/>
+      <path d="M18 7L27 10Q27 24 18 28Z" fill="#acf5ff"/>
+    </symbol>
+    <symbol id="speed" viewBox="0 0 36 36">
+      <path d="M18 2H31L22 14H31L10 34L14 21H5Z" fill="#ffce26" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <main id="home">
+    <div class="sky" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="home-tools">
+      <button class="wallet" data-action="shop" aria-label="金币与强化商店">
+        <svg><use href="#coin"/></svg><span id="balance">0</span>
+      </button>
+      <div class="tools">
+        <button class="round" data-action="audio" aria-label="静音"><svg><use href="#sound"/></svg></button>
+        <button class="round" data-action="help" aria-label="玩法说明" title="玩法说明"><svg><use href="#help"/></svg></button>
+        <button class="round" data-action="full" aria-label="全屏"><svg><use href="#full"/></svg></button>
+      </div>
+    </div>
+    <h1>
+      <img class="title" src="web/art/logo.svg" alt="Capoo Fight">
+      <span class="ribbon">咖波大作战</span>
+    </h1>
+    <nav class="menu" aria-label="主菜单">
+      <button class="btn primary" data-action="roles"><svg><use href="#play"/></svg>开始游戏</button>
+      <button class="btn" data-action="load"><svg><use href="#disk"/></svg>读取存档</button>
+      <button class="btn" data-action="shop"><svg><use href="#store"/></svg>强化商店</button>
+    </nav>
+  </main>
+
+  <section id="battle" hidden aria-label="战场">
+    <div id="field">
+      <canvas id="world" width="1200" height="675" aria-label="存活 55 秒。用 WASD、方向键或拖动屏幕控制咖波。"></canvas>
+      <div class="hud">
+        <div class="vitals">
+          <div class="life"><svg><use href="#heart"/></svg><div class="bar"><i id="hp"></i><b id="health"></b></div></div>
+          <div class="experience"><b id="level">Lv.1</b><div class="bar"><i id="xp"></i></div></div>
+        </div>
+        <div id="timer">00:55</div>
+        <div class="stats">
+          <span title="击败数"><svg><use href="#atk"/></svg><b id="kills">0</b></span>
+          <span title="本局金币"><svg><use href="#coin"/></svg><b id="gold">0</b></span>
+        </div>
+        <button class="round" data-action="pause" title="暂停 (Esc)" aria-label="暂停"><svg><use href="#pause"/></svg></button>
+      </div>
+      <div id="notice" hidden></div>
+    </div>
+    <div class="touch-pad">
+      <div class="joystick" aria-label="拖动移动"><i></i></div>
+      <button class="round" data-hold="interact" aria-label="开箱"><img src="ImagesForCapoo/Chest.png" alt=""></button>
+      <button class="round primary" data-hold="attack" aria-label="加快攻击"><svg><use href="#atk"/></svg></button>
+    </div>
+    <div id="stick" hidden><i></i></div>
+  </section>
+
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panel-inner">
+      <button class="round" data-action="back" aria-label="关闭"><svg><use href="#close"/></svg></button>
+      <h2 id="panel-title"></h2>
+      <div id="contents"></div>
+    </div>
+  </dialog>
+</body>
+</html>
