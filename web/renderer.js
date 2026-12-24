@@ -3,7 +3,6 @@ const capooImages = {
   'ModeFighter-right2': 'ImagesForCapoo/ModeFighter-right2.png',
   'ModeFighter-right3': 'ImagesForCapoo/ModeFighter-right3.png',
   'ModeFighter-right4': 'ImagesForCapoo/ModeFighter-right4.png',
-  'ModeGunner-left': 'ImagesForCapoo/ModeGunner-left.png',
   'ModeGunner-right': 'ImagesForCapoo/ModeGunner-right.png',
   enemy1: 'ImagesForCapoo/enemy1.png',
   'enemy1-hitted': 'ImagesForCapoo/enemy1-hitted.png',
@@ -51,14 +50,14 @@ function createRenderer(canvas) {
     resize();
   }
 
-  function sprite(name, x, y, height, facing = 1, angle = 0) {
+  function sprite(name, x, y, height, facing = 1, angle = 0, anchorX = .5, anchorY = .5) {
     const image = sprites[name];
     const width = height * image.naturalWidth / image.naturalHeight;
     ctx.save();
     ctx.translate(x, y);
     ctx.scale(facing, 1);
     ctx.rotate(angle);
-    ctx.drawImage(image, -width / 2, -height / 2, width, height);
+    ctx.drawImage(image, -width * anchorX, -height * anchorY, width, height);
     ctx.restore();
   }
 
@@ -80,19 +79,45 @@ function createRenderer(canvas) {
     ctx.fillText(text, x, y);
   }
 
+  function drawGunner(hero, time, motion, lift, sway) {
+    const muzzle = CapooEngine.gunnerMuzzle(hero);
+    const age = swing ? time - swing.time : Infinity;
+    const angle = swing?.angle ?? 0;
+    const bob = Math.min(1, age / .16);
+    const kick = motion * 4 * Math.min(age / .03, 1) * (1 - bob) ** 2;
+    const x = muzzle.x - kick * Math.cos(angle);
+    const y = muzzle.y - kick * Math.sin(angle) - lift * bob;
+    const tilt = -.14 + .4 * (hero.aimY ?? 0) + sway * bob - kick * .02;
+    // 右向原图的炮口圆心在 (70, 66)，翻转和俯仰都绕它进行。
+    sprite('ModeGunner-right', x, y, 63, hero.face, tilt, 70 / 134, 66 / 118);
+    if (motion && age < .065) {
+      const glow = 1 - age / .065;
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(angle);
+      ctx.globalAlpha *= glow;
+      oval(6, 0, 7 + 9 * glow, 7, '#ffae26');
+      oval(5, 0, 5 + 6 * glow, 4, '#fff9aa');
+      ctx.restore();
+    }
+  }
+
   function drawHero(hero, fighter, time, motion) {
     const { x, y, invulnerable, moving } = hero;
-    const phase = swing ? (time - swing.time) / (fighter ? .24 : .16) : 1;
-    const face = phase < 1 ? (Math.cos(swing.angle) >= 0 ? 1 : -1) : hero.face;
+    const phase = fighter && swing ? (time - swing.time) / .24 : 1;
     const stride = Math.sin(time * 18) * motion;
     const lift = moving ? Math.abs(stride) * 5 : Math.sin(time * 4) * 1.5 * motion;
-    const recoil = !fighter && phase < 1 ? (1 - phase) * 5 * motion : 0;
+    const sway = moving ? stride * .065 : 0;
     oval(x, y + 22, 33, 9);
     ctx.save();
     if (invulnerable && Math.sin(24 * time) > 0) ctx.globalAlpha = .58;
-    const frame = phase < 1 ? 2 + Math.floor(phase * 3) : 1;
-    sprite(fighter ? 'ModeFighter-right' + frame : 'ModeGunner-left',
-      x - face * recoil, y - 4 - lift, 63, face, (moving ? stride * .065 : 0) - recoil * .025);
+    if (fighter) {
+      const frame = phase < 1 ? 2 + Math.floor(phase * 3) : 1;
+      const face = phase < 1 ? (Math.cos(swing.angle) >= 0 ? 1 : -1) : hero.face;
+      sprite('ModeFighter-right' + frame, x, y - 4 - lift, 63, face, sway);
+    } else {
+      drawGunner(hero, time, motion, lift, sway);
+    }
     ctx.restore();
     if (fighter && phase < 1) {
       ctx.save();

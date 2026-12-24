@@ -91,6 +91,10 @@ const CapooEngine = (() => {
     return blocked;
   }
 
+  function gunnerMuzzle(hero) {
+    return { x: hero.x + 2 * hero.face, y: hero.y - 1 };
+  }
+
   function shoot(s, source, angle, hostile) {
     const speed = hostile ? 205 : 645;
     s.shots.push({
@@ -166,16 +170,28 @@ const CapooEngine = (() => {
         target = e;
       }
     }
-    if (!target && !input.attack) return;
-    const angle = target ? Math.atan2(target.y - h.y, target.x - h.x) :
-      h.moving ? Math.atan2(input.y || 0, input.x || 0) : h.face > 0 ? 0 : Math.PI;
-    if (target) h.face = target.x >= h.x ? 1 : -1;
-    h.cooldown = melee ? (target ? 0.57 : 0.25) : 0.235;
-    events.push({ type: 'attack', x: h.x, y: h.y, angle });
-    if (!melee) {
-      shoot(s, h, angle, false);
+    if (!target && !input.attack) {
+      if (h.aimY) h.aimY = Math.sign(h.aimY) * tick(Math.abs(h.aimY), dt * 7);
       return;
     }
+    let angle = target ? Math.atan2(target.y - h.y, target.x - h.x) :
+      h.moving ? Math.atan2(input.y || 0, input.x || 0) : h.face > 0 ? 0 : Math.PI;
+    if (!melee) {
+      // 接近垂直时保持原朝向，避免目标穿过中线时反复翻身。
+      const lateral = Math.cos(angle);
+      if (Math.abs(lateral) > 0.05) h.face = Math.sign(lateral);
+      const muzzle = gunnerMuzzle(h);
+      if (target && nearest > distance(h, muzzle)) angle = Math.atan2(target.y - muzzle.y, target.x - muzzle.x);
+      h.aimY = Math.sin(angle);
+      h.cooldown = 0.235;
+      const rim = { x: muzzle.x + 9 * Math.cos(angle), y: muzzle.y + 9 * h.aimY };
+      events.push({ type: 'attack', ...rim, angle });
+      shoot(s, rim, angle, false);
+      return;
+    }
+    if (target) h.face = target.x >= h.x ? 1 : -1;
+    h.cooldown = target ? 0.57 : 0.25;
+    events.push({ type: 'attack', x: h.x, y: h.y, angle });
     for (const e of s.enemies) {
       const facing = (e.x - h.x) * Math.cos(angle) + (e.y - h.y) * Math.sin(angle);
       if (facing >= -e.r && distance(h, e) <= range + e.r) hit(events, e, h.atk);
@@ -247,7 +263,7 @@ const CapooEngine = (() => {
     const dx = input.x || 0, dy = input.y || 0;
     const speed = h.speed * dt / Math.max(1, Math.hypot(dx, dy));
     h.moving = Boolean(dx || dy);
-    if (dx) h.face = Math.sign(dx);
+    if (dx && (s.role === 'fighter' || !h.cooldown)) h.face = Math.sign(dx);
     if (h.moving) move(s, h, dx * speed, dy * speed);
     chase(s, dt);
     attack(s, input, dt, events);
@@ -299,6 +315,7 @@ const CapooEngine = (() => {
       alive(h) && h.r === 28 && integer(h.maxHp, 100, 150) && integer(h.level, 1, 200) &&
       integer(h.xp, 0, 99) && integer(h.atk, 10, 1000) && integer(h.def, 0, 500) &&
       integer(h.speed, 220, 5000) && [1, -1].includes(h.face) &&
+      (h.aimY === undefined || between(h.aimY, -1, 1)) &&
       typeof h.moving === 'boolean' && between(h.invulnerable, 0, 1) &&
       list(s.pending, 100, p => p === 'level' || p === 'chest') &&
       list(s.rocks, rocks.length, (o, i) => o && o.x === rocks[i].x && o.y === rocks[i].y &&
@@ -311,7 +328,7 @@ const CapooEngine = (() => {
         integer(p.damage, 1, 1000) && between(p.vx, -645, 645) && between(p.vy, -645, 645)));
   }
 
-  return { create, step, choose, valid };
+  return { create, step, choose, valid, gunnerMuzzle };
 })();
 
 if (typeof module !== 'undefined') module.exports = CapooEngine;

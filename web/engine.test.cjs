@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { create, step, choose, valid } = require('./engine.js');
+const { create, step, choose, valid, gunnerMuzzle } = require('./engine.js');
 
 const frame = 1 / 60;
 const copy = state => JSON.parse(JSON.stringify(state));
@@ -84,6 +84,61 @@ test('gunner auto-aims, can fire faster and collects gold for gift kills', () =>
   const burst = step(fast, { attack: true }, 0.21);
   assert.equal(burst.filter(e => e.type === 'attack').length, 2);
   assert.equal(fast.shots.length, 1);
+});
+
+test('gunner shots leave the rim and point at the target in all eight directions', () => {
+  for (const dx of [-1, 0, 1]) for (const dy of [-1, 0, 1]) {
+    if (!dx && !dy) continue;
+    const s = game('gunner');
+    const h = s.hero;
+    h.face = -1;
+    const target = Object.assign(s.enemies[0], { x: h.x + dx * 90, y: h.y + dy * 90 });
+    const attack = step(s, {}, frame).find(e => e.type === 'attack');
+    const shot = s.shots[0];
+    const muzzle = gunnerMuzzle(h);
+    assert.equal(h.face, dx || -1);
+    if (dy) assert.equal(Math.sign(h.aimY), dy);
+    assert.ok(Math.abs(Math.hypot(shot.vx, shot.vy) - 645) < 1e-8);
+    const distance = Math.hypot(target.x - muzzle.x, target.y - muzzle.y);
+    for (const axis of ['x', 'y']) {
+      const direction = (target[axis] - muzzle[axis]) / distance;
+      assert.ok(Math.abs(attack[axis] - muzzle[axis] - 9 * direction) < 1e-8);
+      assert.ok(Math.abs(shot[axis] - attack[axis] - 645 * frame * direction) < 1e-8);
+    }
+  }
+});
+
+test('backpedalling keeps aim between shots and previous saves still load', () => {
+  const s = game('gunner');
+  assert.ok(valid(copy(s)));
+  Object.assign(s.enemies[0], { x: s.hero.x + 110, y: s.hero.y - 60 });
+  step(s, { x: -1 }, frame);
+  const loaded = copy(s);
+  assert.ok(valid(loaded));
+  for (let i = 0; i < 12; i++) {
+    step(s, { x: -1 }, frame);
+    assert.equal(s.hero.face, 1);
+    assert.equal(s.hero.aimY, loaded.hero.aimY);
+  }
+  assert.ok(s.hero.x < loaded.hero.x);
+  loaded.hero.aimY = 2;
+  assert.equal(valid(loaded), false);
+});
+
+test('gunner shots hit at point blank and stop at a rock beside the muzzle', () => {
+  const close = game('gunner');
+  Object.assign(close.enemies[0], { x: close.hero.x - 5, y: close.hero.y });
+  assert.ok(step(close, {}, frame).some(e => e.type === 'hit'));
+  assert.equal(close.shots.length, 0);
+
+  const s = game('gunner');
+  const rock = s.rocks[0];
+  Object.assign(s.hero, { x: rock.x - rock.r - s.hero.r, y: rock.y });
+  const target = Object.assign(s.enemies[0], { x: rock.x + rock.r + 42, y: rock.y });
+  const events = step(s, {}, 0.1);
+  assert.ok(events.some(e => e.type === 'attack'));
+  assert.equal(target.hp, target.maxHp);
+  assert.equal(s.shots.length, 0);
 });
 
 test('the boss arrives at five seconds, fires a spread and drops a chest', () => {
