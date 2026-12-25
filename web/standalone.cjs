@@ -24,7 +24,12 @@ const html = read('index.html')
   .replace('</body>', () => scripts.join('\n') + '\n</body>')
   .replace(/(?:web\/art|ImagesForCapoo)\/[\w-]+\.(?:png|webp|svg)/g, inline);
 
+// 非执行文本，保留离线副本的许可和素材来源，不改变游戏界面。
+const notices = [read('LICENSE'), read('ASSETS.txt')].join('\n').replaceAll('<', '\\u003c');
+const bundle = html.replace('</body>', () =>
+  '<script type="text/plain" id="project-notices">\n' + notices + '</script>\n</body>');
+
 const output = path.join(root, 'build', 'CapooFight.html');
 fs.mkdirSync(path.dirname(output), { recursive: true });
-fs.writeFileSync(output, html);
+fs.writeFileSync(output, bundle);
 console.log(output);

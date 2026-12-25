@@ -9,3 +9,5 @@
 | [战场](meadow.webp) | [GameBackGround.jpg](../../ImagesForCapoo/GameBackGround.jpg) 和横屏主菜单图 |
 
 **Bugcat Capoo（猫猫虫咖波）** 相关角色形象及商标版权归原作者（亞拉 / Yara）及原权利方所有，本项目仅作非商业学习用途。
+
+本目录中的图片与 SVG 不随游戏代码授权。生成背景参考了既有角色和场景，相关权利仍归各自权利人。详见[素材与第三方声明](../../ASSETS.txt)。

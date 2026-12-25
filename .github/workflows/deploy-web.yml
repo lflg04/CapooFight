@@ -40,6 +40,19 @@ jobs:
             test -f "$output"
             cp "$output" "$dest/index.html"
           fi
+          # Ship the game's own notices, never the catalog's license.
+          for notice in LICENSE ASSETS.txt; do
+            if [[ -f "$notice" && ! -L "$notice" ]]; then
+              name="$notice"
+              if [[ "$name" == LICENSE ]]; then name=LICENSE.txt; fi
+              target="$dest/$name"
+              if [[ -L "$target" || -e "$target" ]]; then
+                test -f "$target" && test ! -L "$target" && cmp "$notice" "$target" || exit 1
+              else
+                cp "$notice" "$target"
+              fi
+            fi
+          done
           cd "$dest"
           if find . -mindepth 1 \( ! -type d ! -type f -o -name '.*' -o -iname node_modules -o -iname _headers -o -iname _redirects -o -iname _worker.js -o -iname '*.pem' -o -iname '*.key' -o -size +25M \) -print -quit | grep -q .; then
             echo 'Unexpected, hidden or oversized file in output' >&2

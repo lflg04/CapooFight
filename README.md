@@ -46,6 +46,12 @@ make
 
 WASD 移动，靠近宝箱自动开箱，P 暂停，G 继续。游戏在当前工作目录读写 `Save*.ini` 和 `TOTALDATA.ini`，请确保目录可写。要启用背景音乐，将 `bgm.mp3` 放在该目录即可。
 
----
+## 许可与素材
 
-本项目仅作个人学习与课程作业展示，非官方作品。**Bugcat Capoo（猫猫虫咖波）** 相关角色形象、美术素材及商标版权归原作者（亞拉 / Yara）及原权利方所有。
+**代码与技术文档**　作者有权授权的桌面版和网页版原创代码、测试、构建脚本和技术文档采用 [MITNC-1.0](LICENSE)（MIT + No Claude）。再发布受许可内容或其实质部分时，请保留版权声明、许可文本及第 2 条的排除条款。详见[MITNC-1.0 原文](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE)。
+
+**角色与美术**　这是非官方课程作品，仅作学习与展示。**Bugcat Capoo（猫猫虫咖波）** 相关角色形象、原作美术及商标归亞拉（Yara）及相应权利人所有。角色图、生成背景、标志、截图和音频素材均不随代码授权。复用游戏逻辑制作自己的游戏时，请换用自己有权使用的素材。
+
+[素材与第三方声明](ASSETS.txt) · [背景参考来源](web/art/README.md) · [Qt 许可](https://www.qt.io/licensing/)
+
+在线版和离线单文件均内嵌许可与素材声明，在 HTML 源码中搜索 `project-notices` 即可查看。

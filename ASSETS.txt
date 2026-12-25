@@ -1,0 +1,25 @@
+CapooFight · 美术、角色与音频 / Artwork, characters and audio
+
+本项目为非官方课程作品，仅作个人学习与展示。
+Bugcat Capoo（猫猫虫咖波）相关角色形象、原作美术和商标归原作者
+亞拉（Yara）及相应权利人所有。项目作者无权就这些内容另行授权。
+
+• ImagesForCapoo/ 中的角色、怪物、宝箱、背景等沿用课程工程素材。
+• web/art/ 含标志、装饰和参考角色图等生成的背景，来源见 web/art/README.md。
+  web/screenshots/ 中的截图、内嵌图形和打包后的素材同样不在代码许可内。
+• 音乐、旋律数据、音效素材及外部 bgm.mp3 不随代码授权。
+  音频播放和合成程序的原创实现按 LICENSE 授权。
+• Qt 及其他第三方组件适用各自的许可。分发桌面程序时请核对所用版本的条款。
+
+Bugcat Capoo is the work of Yara. Character designs and related rights belong
+to their respective owners. This is an unofficial student project.
+Source and credits: https://github.com/lflg04/CapooFight
+
+除另有明确标注外，作者对有权许可的原创美术、照片、音视频等素材保留权利。
+公开展示或随程序打包不代表授予独立提取、改编或再发布素材的许可。
+第三方作品、商标及其他标识的权利归各自权利人。请遵守其原有许可，
+需要时另行取得授权。以上说明不限制法律允许的使用。
+
+Media and third-party content are outside the MITNC grant. The author reserves
+all rights held in original media unless separately licensed. Third-party
+materials remain subject to their own terms and applicable law.
