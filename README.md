@@ -1,6 +1,6 @@
 # 咖波大作战 · CapooFight
 
-[在线试玩](https://capoofight.zhezhao903.chatgpt.site) · [素材来源](web/art/README.md)
+[在线试玩](https://games.lflg.cc/capoofight/) · [素材来源](web/art/README.md)
 
 选战士近战或枪手远攻，躲开敌人和弹幕，生存 **55 秒** 即可获胜。角色会自动攻击，升级或开宝箱可获得本局强化，结算的金币可用于商店加点。
 
