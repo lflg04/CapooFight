@@ -29,6 +29,8 @@ node --test web/engine.test.cjs
 node web/standalone.cjs
 ```
 
+推送到 `main` 后，[GitHub Actions](https://github.com/lflg04/CapooFight/actions/workflows/deploy-web.yml) 会运行测试并打包网页版。测试通过后，工作流自动更新 `web-dist` 分支并触发在线试玩站点重建。请在 `main` 修改源码，`web-dist` 只存放自动生成的文件。
+
 ## 桌面版
 
 用 Qt Creator 打开 [desktop/CapooFight.pro](desktop/CapooFight.pro)，选择带 Widgets、Multimedia 和 qmake 的套件。macOS（Apple 芯片）上已用 Qt 6.11.2 和 C++17 编译通过，Qt 5.15 和 C++11 未实测。
